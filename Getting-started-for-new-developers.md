@@ -34,7 +34,7 @@ For Windows:
     git config --global core.autocrlf true
     git config --global core.safecrlf true
 
-# Downloading ("pulling") gerardus to your computer
+# Downloading ("cloning") gerardus to your computer
 
 Create directory for Gerardus code
 
@@ -107,6 +107,25 @@ Git is strongly based on "branching", which means that for significant changes, 
 * If the merge went well, delete the branch you created, as it's no longer needed
 
         git branch -d replace_scimat_min_by_offset
+
+# Downloading ("cloning") the papers directory to your computer
+
+Basically, the papers directory is just an orphan branch of master. To clone it,
+
+* Create a directory in your computer for the papers
+
+        mkdir papers-public
+* Initialize the directory as a git directory
+
+        cd papers-public
+        git init
+* Associate the URL of the gerardus repository to the "gerardus" label
+
+        git remote add gerardus https://github.com/rcasero/gerardus
+* Pull the papers branch
+
+        git pull gerardus papers
+* Remember that when you commit and push in this directory, you use "papers" instead of "master" as the target branch.
 
 # Learning resources
 
