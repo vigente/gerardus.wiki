@@ -114,7 +114,7 @@ Basically, the papers directory is an orphan branch. This means that it lives ou
 
 To clone it,
 
-* Create a directory in your computer for the papers, outside of the "gerardus" directory. Otherwise, it won't work because you'll have to separate branches overlapping.
+* Create a directory in your computer for the papers, outside of the "gerardus" directory. Otherwise, it won't work because you'll have two separate branches overlapping.
 
         mkdir papers-public
 * Initialize the directory as a git directory
