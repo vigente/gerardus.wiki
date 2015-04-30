@@ -110,9 +110,11 @@ Git is strongly based on "branching", which means that for significant changes, 
 
 # Downloading ("cloning") the papers directory to your computer
 
-Basically, the papers directory is just an orphan branch of master. To clone it,
+Basically, the papers directory is an orphan branch. This means that it lives outside of master, i.e. we are going to use a separate directory that is outside of "gerardus".
 
-* Create a directory in your computer for the papers
+To clone it,
+
+* Create a directory in your computer for the papers, outside of the "gerardus" directory. Otherwise, it won't work because you'll have to separate branches overlapping.
 
         mkdir papers-public
 * Initialize the directory as a git directory
