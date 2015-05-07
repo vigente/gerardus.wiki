@@ -91,12 +91,26 @@ To get the most up to date code, run
 
 Git is strongly based on "branching", which means that for significant changes, you should not just push your stuff to the master branch. Instead, what you do is the following:
 
+## If you need to create a new branch
+
 * "Branch" the project, i.e. make a copy of the project that you can play with. We are going to call that new branch "replace_scimat_min_by_offset"
 
         git branch replace_scimat_min_by_offset
 * Switch from the master branch to the new branch
 
         git checkout replace_scimat_min_by_offset
+
+## If you are going to use somebody else's branch
+
+* "Fetch" the project, i.e. update the information about the project branching
+
+        git fetch gerardus
+* Switch from the master branch to the new branch
+
+        git checkout replace_scimat_min_by_offset
+
+## After that
+
 * Now make your changes, create new files, delete others, make several commits, push your changes to the respository, etc. This could take a few days.
 * Once you are done with all your changes, switch back to the master branch
 
