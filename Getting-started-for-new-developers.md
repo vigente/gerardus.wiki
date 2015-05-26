@@ -118,9 +118,13 @@ Git is strongly based on "branching", which means that for significant changes, 
 * Merge the new branch with the master branch. This will put all your new stuff into the master branch
 
         git merge replace_scimat_min_by_offset
-* If the merge went well, delete the branch you created, as it's no longer needed
+* If the merge went well, delete locally the branch you created, as it's no longer needed
 
         git branch -d replace_scimat_min_by_offset
+
+* To delete the branch on the github server, you also have to run
+
+        git push gerardus --delete replace_scimat_min_by_offset
 
 # Downloading ("cloning") the papers directory to your computer
 
