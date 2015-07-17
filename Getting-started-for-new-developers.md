@@ -3,7 +3,7 @@
 * Ask Ramon to add you 
  * as a contributor to the GitHub repository
  * to both mailing lists, the public (gerardus-users@googlegroups.com) and the private
-* Ask support to create an account for you on the private subversion repository
+* Ask support to create an account for you on the private subversion repository (called private-gerardus)
 
 # Installing git
 
