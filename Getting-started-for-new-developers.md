@@ -4,6 +4,7 @@
  * as a contributor to the GitHub repository
  * to both mailing lists, the public (gerardus-users@googlegroups.com) and the private
 * Ask support to create an account for you on the private subversion repository (called private-gerardus)
+* Any public communications should be carried on the mailing list ([gerardus-users@googlegroups.com](http://groups.google.com/group/gerardus-users/))
 
 # Installing git
 
