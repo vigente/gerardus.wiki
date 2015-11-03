@@ -106,17 +106,11 @@ or
     * Click on "Start" -> "My computer" -> "View system information", and in the "Advanced" tab click on "Environment Variables". Select the System variable Path, and click "Edit". Add the path to the `ITKCOMMON.DLL` library, e.g. `C:\Program Files\ITK\bin`.
 * [Matlab](http://www.mathworks.com/products/matlab/)
   * Matlab has its own installer for each operating system (Linux, Windows, MacOS X, etc)
-  * Note for Linux / MacOS X users: Ensure the matlab binary is in the system path. For example, you can add a symlink from a directory already in the path. Assuming your matlab binary is in /opt/matlab/bin/, then
+    * Note for Linux / MacOS X users: Ensure the matlab binary is in the system path. For example, you can add a symlink from a directory already in the path. Assuming your matlab binary is in /opt/matlab/bin/, then
 
-          $ cd /usr/local/sbin
-          $ sudo link -s /opt/matlab/bin/matlab
-  * Note for Windows users: Similarly to the previous step, add to the Path environment variable the path to your Matlab LIBMEX.DLL and LIBMX.DLL libraries, e.g. `C:\Program Files\MATLAB\R2010b\bin\win32` (32 bit) or `C:\Program Files\MATLAB\R2010b\bin\win64` (64 bit)Matlab
-Matlab has its own installer for each operating system (Linux, Windows, MacOS X, etc)
-  * Note for Linux / MacOS X users: Ensure the matlab binary is in the system path. For example, you can add a symlink from a directory already in the path. Assuming your matlab binary is in `/opt/matlab/bin/`, then
-
-          $ cd /usr/local/sbin
-          $ sudo link -s /opt/matlab/bin/matlab
-  * Note for Windows users: Similarly to the previous step, add to the Path environment variable the path to your Matlab LIBMEX.DLL and LIBMX.DLL libraries, e.g. `C:\Program Files\MATLAB\R2010b\bin\win32` (32 bit) or `C:\Program Files\MATLAB\R2010b\bin\win64` (64 bit)
+            $ cd /usr/local/sbin
+            $ sudo link -s /opt/matlab/bin/matlab
+    * Note for Windows users: Similarly to the previous step, add to the Path environment variable the path to your Matlab LIBMEX.DLL and LIBMX.DLL libraries, e.g. `C:\Program Files\MATLAB\R2010b\bin\win32` (32 bit) or `C:\Program Files\MATLAB\R2010b\bin\win64` (64 bit)Matlab
 * [Gerardus](http://code.google.com/p/gerardus/)
   * Check out the Gerardus project code
     * Note for Linux and Mac users: If you are not going to commit any code back, you can check out the latest version of the code from the command line doing
@@ -126,6 +120,89 @@ If you are going to commit code, then you will need to use https instead of http
 
                 $ svn co https://gerardus.googlecode.com/svn/trunk/ gerardus
      * Note for Windows and Mac users: If you are using a graphic interface like TortoiseSVN, choose "Checkout" from the menu options, and enter https://gerardus.googlecode.com/svn/trunk/ (commiters) or http://gerardus.googlecode.com/svn/trunk/ (read only) as the repository's URL. Name the destination folder gerardus
+
+# Build and install Gerardus
+
+## Instructions for Linux and Mac users
+
+1. Run from the command line
+
+        # Create a build directory for Gerardus
+        $ cd gerardus
+        $ mkdir bin
+        $ cd bin
+        # First configuration run (this will download and build ITK)
+        $ cmake ..
+        # Second configuration run (this will configure all Gerardus)
+        $ cmake ..
+        # Build and install Gerardus code (add e.g. flag -j6 to use 6 processors)
+        $ make install
+1. If the matlab command is not in the path, Gerardus will not know where to find Matlab. In that case, it's necessary to provide to the cmake lines above a flag with the path to the Matlab root directory, e.g. `-DMATLAB_ROOT=/usr/local/MATLAB/R2012a/`.
+1. Open Matlab from the matlab directory and run script add_gerardus_paths.m to add the Gerardus toolboxes to the Matlab path
+
+        # from the linux command line
+        $ cd ../matlab
+        $ ./matlab &
+        # from the Matlab command line
+        >> add_gerardus_paths.m
+1. If you get an error message similar to this when running a MEX file
+
+        Invalid MEX-file
+        '/home/jdoe/workspace/gerardus/matlab/CgalToolbox/cgal_meshseg.mexa64':
+        /usr/local/MATLAB/R2012b/bin/glnxa64/../../sys/os/glnxa64/libstdc++.so.6:
+        version `GLIBCXX_3.4.15' not found (required by
+        /home/jdoe/workspace/gerardus/matlab/CgalToolbox/cgal_meshseg.mexa64)
+the problem is that your system `libstdc++.so` (linked to by the ITK libraries) is [slightly different from Matlab `libstdc++.so`](https://groups.google.com/forum/#!topic/gerardus-users/48vhO1TWhkg) (linked to by the libmex.so library). Even if both libstdc++.so correspond to e.g. g++ v4.4, they have different minor versions, and that's were the error comes from. The solution is to delete the soft link in Matlab that points to Matlab's version of the library, and replace it by a soft link to the system's library. Library locations and names will vary between Linux distributions and Matlab versions, but for example, for Matlab R2012b with a default install:
+
+        cd /usr/local/MATLAB/R2012b/sys/os/glnxa64/
+        sudo rm libstdc++.so.6
+        sudo ln -s /usr/lib/gcc/x86_64-linux-gnu/4.4/libstdc++.so
+
+## Instructions for Windows users
+
+1. Open file gerardus\CMakeLists.txt with your CMake program
+1. Click on the "Configure" button. Specify the generator for this project (the one we have tested is "Visual Studio 10" with "Use default native compilers").
+1. Click on the "Generate" button
+1. Open file gerardus\bin\GERARDUS.sln with your development environment (e.g. Visual Studio 10)
+1. Select "Release" from the configuration pull-down menu above the Solution Explorer, instead of "Debug"
+1. Select "Build -> Build Solution" from the menu. This will build the libraries and MEX files
+1. In the "Solution Explorer", right click on "INSTALL" and select "Build". This will install the libraries and MEX files
+1. Click on "Start" -> "My computer" -> "View system information", and in the "Advanced" tab click on "Environment Variables". Select the System variable Path, and click "Edit". Add the path to the ITKCOMMON-*.DLL library, e.g. "C:\Program Files\ITK\bin". Make sure that this variable also contains the path to where the Matlab libmex.dll file is, e.g. "C:\Program Files\MATLAB\R2012\bin\win64", or add them if necessary. After editing the Path variable you'll need to reboot Matlab.
+1. Launch Matlab, change directory to gerardus\test, and run script add_gerardus_paths.m to add the Gerardus toolboxes to the Matlab path, and the directories with DLLs to the system path
+
+        % from the Matlab command line
+        >> add_gerardus_paths.m
+
+# Notes on MEX functions provided by Gerardus
+
+Gerardus contains Matlab function that can be run directly without building any code. There are also C++ programs and C++ MEX files that need to be compiled and installed before they can be run. These instructions explain how to that.
+
+After building and installing Gerardus, you should have the command line programs and Matlab MEX functions listed below.
+
+Command line programs (file names given following the linux convention. In Windows, executables have the extension .exe):
+
+* `gerardus/programs/`
+ * `extractVoxelCoordinatesFromSegmentationMask`
+ * `padSegmentationMaskWithVoxels`
+ * `resize3DImage`
+ * `rigidRegistration2D`
+ * `rotate3DImage`
+ * `skeletonize3DSegmentation`
+ * `vesselness3DImage`
+
+Matlab MEX functions (file names given following the linux 64 bit convention. In linux 32 bit, Windows 32/64 bit and Mac 32/64 bit the extension is different):
+
+* `gerardus/matlab/`
+ * `PointsToolbox/sparse_breakdown.mexa64`
+ * `PointsToolbox/mba_surface_interpolation.mexa64`
+ * `ItkToolbox/itk_imfilter.mexa64`
+ * `ItkToolbox/itk_registration.mexa64`
+ * `ItkToolbox/itk_pstransform.mexa64`
+ * `ThirdPartyToolbox/dijkstra.mexa64`
+ * `FiltersToolbox/bwregiongrow.mexa64`
+ * `FiltersToolbox/im2dmatrix.mexa64`
+ * `CgalToolbox/cgal_insurftri.mexa64`
+ * `CgalToolbox/cgal_closest_trifacet.mexa64`
 
 # Elastix
 
