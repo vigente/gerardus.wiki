@@ -47,3 +47,25 @@ https://github.com/rcasero/gerardus/blob/master/matlab/VectorWrapper.h#L250
 For ITK this already covers quite a bit of possibilities, because many types get reduced to the two above. For example, the `itk::BoxFilterType<...,...>::RadiusType` used in the Median filter is actually an `itk::FixedArray<double, Dimension>`.
 
 https://github.com/rcasero/gerardus/blob/master/matlab/ItkToolbox/ItkImFilter.cpp#L816
+
+# Integrating the Boost C++ libraries with Gerardus
+
+These are notes of what we did to get the Boost libraries code into Gerardus.
+
+1. Go to the Boost C++ Libraries and click on the current release link (1.53.0 at the time of this writing)
+1. Download the tarball with the whole project, e.g. `boost_1_53_0.tar.bz2`
+1. Extract `boost_1_53_0` to `gerardus/cpp/src/third-party`. This takes up 456M, which is too much to distribute with Gerardus
+1. Change to the boost source code directory
+
+        cd `gerardus/cpp/src/third-party/boost_1_53_0`
+1. Delete documentation, tests and examples to reduce the size to 144M
+
+        find . -name test | xargs rm -rf
+        find . -name doc | xargs rm -rf
+        find . -name examples | xargs rm -rf
+        find . -name example | xargs rm -rf
+1. Add and commit the boost source code to the gerardus repository
+
+        cd ..
+        svn add boost_1_53_0
+        svn ci boost_1_53_0
