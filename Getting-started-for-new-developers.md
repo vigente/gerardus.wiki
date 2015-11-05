@@ -46,9 +46,9 @@ Say that this directory is going to be under Git control (this creates a hidden 
 
     git init
 
-Link the directory to the gerardus repository. After this, whenever you need to refer to the URL you can use the label "gerardus"
+Link the directory to the gerardus repository. After this, whenever you need to refer to the URL you can use the label "gerardus". Note that in the following you need to replace "username" by your git username.
 
-    git remote add gerardus https://github.com/rcasero/gerardus
+    git remote add gerardus https://username@github.com/rcasero/gerardus
 
 Download ("pull") the code
 
