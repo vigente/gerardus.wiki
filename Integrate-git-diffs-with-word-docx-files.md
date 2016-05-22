@@ -1,10 +1,12 @@
-See diffs of .docx files with `git wdiff file.docx`.
+See diffs of .docx files with git `wdiff file.docx`.
 ====================================================
 
 This section was inspired by Martin Fenner's ["Using Microsoft Word with git"](http://blog.martinfenner.org/2014/08/25/using-microsoft-word-with-git/).
 
 To configure git diff:
+
 1. [**Install pandoc**](http://pandoc.org/installing.html).
+
 1. Tell git how to handle diffs of .docx files.
     1. Create or edit file ~/.gitconfig (linux, Mac) or "c:\Documents and Settings\user\.gitconfig" (Windows) to add
 
@@ -13,9 +15,11 @@ To configure git diff:
               prompt = false
             [alias]
               wdiff = diff --word-diff=color --unified=1
+
     1. In your paper directory, create or edit file .gitattributes (linux, Windows and Mac) to add
 
             *.docx diff=pandoc
+
     1.  You can commit .gitattributes so that it stays with your paper for use in other computers, but you'll need to edit ~/.gitconfig in every new computer you want to use.
 
 Now you can see a pretty coloured diff with the changes you have made to your .docx file since the last commit
