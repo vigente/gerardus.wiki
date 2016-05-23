@@ -39,11 +39,15 @@ Automatically when running `git commit`.
 This is only going to work from linux/Mac or Windows running git from a bash shell.
 
 1. [**Install pandoc**](http://pandoc.org/installing.html). Pandoc is a program to convert between different file formats. It's going to allow us to convert Word files (.docx) to Markdown (.md).
-1. **Create git hook to enable automatic generation of Markdown copies of .docx files.** 
 
-    You can copy the file [pre-commit-git-diff-docx](https://github.com/rcasero/gerardus/blob/master/shell-script/pre-commit-git-diff-docx) to `.git/hooks/pre-commit` in your paper top directory, or if you already have some code in your `.git/hooks/pre-commit`, you can add the code (it's code for bash).
+1. **Set up git hooks to enable automatic generation and tracking of Markdown copies of .docx files.** 
 
-1. Now every time you run `git commit`, this hook will automatically run before you see the window to enter the log message. The hook is a script that makes a copy in Markdown format (.md) of every .docx file you are committing, and adds the .md file to the commit.
+    Copy these hook files to your git project's `.git/hooks` directory and rename them, or soft-link to them with `ln -s`, and make them executable (`chmod u+x *.sh`):
+
+    * [pre-commit-git-diff-docx.sh](https://github.com/rcasero/gerardus/blob/master/shell-script/pre-commit-git-diff-docx.sh) -> .git/hooks/pre-commit
+    * [post-commit-git-diff-docx.sh](https://github.com/rcasero/gerardus/blob/master/shell-script/post-commit-git-diff-docx.sh) -> .git/hooks/post-commit
+
+    Now every time you run `git commit`, the pre-commit hook will automatically run before you see the window to enter the log message. The hook is a script that makes a copy in Markdown format (.md) of every .docx file you are committing. The post-commit hook then amends the commit adding the .md files.
 
 Manually by creating a Markdown copy of the .docx file.
 -------------------------------------------------------
@@ -51,11 +55,15 @@ Manually by creating a Markdown copy of the .docx file.
 This works in linux, Mac and Windows.
 
 1. [**Install pandoc**](http://pandoc.org/installing.html).
+
 1. **Edit your Word document** as needed.
+
 1. **Run pandoc** from the linux or Windows command line. This will create a Markdown version of your file (without Figures, but with equations in latex format)
 
         pandoc -s file.docx -t markdown -o file.md
+
 1. **Update the ChangeLog**
+
 1. **Commit both files with git**
 
         git add file.docx file.md
