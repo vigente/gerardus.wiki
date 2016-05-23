@@ -30,8 +30,8 @@ To see all changes over time
 
     git log -p --word-diff=color file.docx
 
-Get email diffs of Word (.docx) documents.
-=========================================
+Track changes in Word (.docx) documents getting a diff with the commit.
+=======================================================================
 
 Automatically when running `git commit`.
 ----------------------------------------
