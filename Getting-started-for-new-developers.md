@@ -5,7 +5,7 @@
 # Installing git
 
 * **Linux users**: git command line client.
-* **Windows users**: [http://msysgit.github.io/ msysgit] (command line) or [https://tortoisegit.org/ TortoiseGit] (GUI)
+* **Windows users**: [Git for Windows](http://msysgit.github.io/) (command line and GUI) or [TortoiseGit](https://tortoisegit.org/) (GUI)
 * **Mac OSX users**: git command line client.
 
 # Setting up name and email
