@@ -42,13 +42,13 @@ Say that this directory is going to be under Git control (this creates a hidden 
 
     git init
 
-Link the directory to the gerardus repository. After this, whenever you need to refer to the URL you can use the label "gerardus". Note that in the following you need to replace "USERNAME" by your GitHub username.
+Link the directory to the gerardus repository. After this, whenever you need to refer to the URL you can use the label "origin". Note that in the following you need to replace "USERNAME" by your GitHub username.
 
-    git remote add gerardus https://USERNAME@github.com/rcasero/gerardus
+    git remote add origin https://USERNAME@github.com/rcasero/gerardus
 
 Download ("pull") the code
 
-    git pull gerardus master
+    git pull origin master
 
 Check the status of the repository
 
@@ -56,11 +56,9 @@ Check the status of the repository
 
 # Refreshing your local copy of gerardus
 
-To get the most up to date code, run
+    git pull origin
 
-    git pull gerardus status
-
-# Sending your code to the repository
+# Pushing your code to the repository
 
 1. Create new files, or edit existing ones.
 1. Add an entry to the [ChangeLog](https://github.com/rcasero/gerardus/blob/master/ChangeLog) file explaining the commit that you are about to make. For example:
@@ -76,11 +74,11 @@ To get the most up to date code, run
         git add ChangeLog newfunction.m anotherfunction.m
 1. Commit the file(s), writing a meaningful log message (you can copy the one you put in the ChangeLog)
 
-        git commit gerardus master
+        git commit origin master
 1. You may want to do more commits (go back to step 2.).
 1. Once you have done all the commits you want, push your changes onto the repository
 
-        git push gerardus master
+        git push origin master
 
     **Note:** when you push code, you may be told that the repository has changed, and you no longer have the latest version of the code. In that case, you need to pull again and let git merge the repository with your local copy before pushing.
 
@@ -101,7 +99,7 @@ Git is strongly based on "branching", which means that for significant changes, 
 
 * "Fetch" the project, i.e. update the information about the project branching
 
-        git fetch gerardus
+        git fetch origin
 * Switch from the master branch to the new branch
 
         git checkout replace_scimat_min_by_offset
@@ -121,7 +119,7 @@ Git is strongly based on "branching", which means that for significant changes, 
 
 * To delete the branch on the github server, you also have to run
 
-        git push gerardus --delete replace_scimat_min_by_offset
+        git push origin --delete replace_scimat_min_by_offset
 
 # Downloading ("cloning") the papers directory to your computer
 
@@ -138,10 +136,10 @@ To clone it,
         git init
 * Associate the URL of the gerardus repository to the "gerardus" label
 
-        git remote add gerardus https://github.com/rcasero/gerardus
+        git remote add origin https://github.com/rcasero/gerardus
 * Pull the papers branch
 
-        git pull gerardus papers
+        git pull origin papers
 * Remember that when you commit and push in this directory, you use "papers" instead of "master" as the target branch.
 
 # Learning resources
