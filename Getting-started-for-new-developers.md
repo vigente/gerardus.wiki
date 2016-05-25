@@ -1,10 +1,6 @@
 # Admin stuff
 
-* Ask Ramon to add you 
- * as a contributor to the GitHub repository
- * to both mailing lists, the public (gerardus-users@googlegroups.com) and the private
-* Ask support to create an account for you on the private subversion repository (called private-gerardus)
-* Any public communications should be carried on the mailing list ([gerardus-users@googlegroups.com](http://groups.google.com/group/gerardus-users/))
+* Talk to Ramon or Darryl, or email gerardus-users@googlegroups.com.
 
 # Installing git
 
@@ -46,9 +42,9 @@ Say that this directory is going to be under Git control (this creates a hidden 
 
     git init
 
-Link the directory to the gerardus repository. After this, whenever you need to refer to the URL you can use the label "gerardus". Note that in the following you need to replace "username" by your GitHub username.
+Link the directory to the gerardus repository. After this, whenever you need to refer to the URL you can use the label "gerardus". Note that in the following you need to replace "USERNAME" by your GitHub username.
 
-    git remote add gerardus https://username@github.com/rcasero/gerardus
+    git remote add gerardus https://USERNAME@github.com/rcasero/gerardus
 
 Download ("pull") the code
 
