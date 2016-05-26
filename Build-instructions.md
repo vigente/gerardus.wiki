@@ -21,7 +21,28 @@ If you want to use also the Matlab MEX functions and C++ programs, then you need
  * **Windows users**: [Git for Windows](http://msysgit.github.io/) (command line and GUI) or [TortoiseGit](https://tortoisegit.org/) (GUI)
  * **Mac OSX users**: git command line client.
 * C++ compiler
- * Linux users, when you run cmake, it will let you know which g++ version you need for your Matlab version (if it doesn't, [check here](http://uk.mathworks.com/support/sysreq/previous_releases.html)), e.g. g++-4.4 or g++-4.7
+ * Linux users, when you run cmake, it will let you know which g++ version you need for your Matlab version, e.g. g++-4.4 or g++-4.7. If the Matlab version is too new, you'll get the error `I do not know which version of gcc/g++ is needed for Matlab RXXXXX.`. If so, [check here which g++ version you need](http://uk.mathworks.com/support/sysreq/previous_releases.html)), and add a line to `CMakeLists.txt` in
+
+            if("${MATLAB_VERSION}" MATCHES "R2012a")
+              set(GCC_VERSION_REQUIRED_BY_MATLAB "4.4")
+            elseif("${MATLAB_VERSION}" MATCHES "R2012b")
+              set(GCC_VERSION_REQUIRED_BY_MATLAB "4.4")
+            elseif("${MATLAB_VERSION}" MATCHES "R2013a")
+              set(GCC_VERSION_REQUIRED_BY_MATLAB "4.4")
+            elseif("${MATLAB_VERSION}" MATCHES "R2013b")
+              set(GCC_VERSION_REQUIRED_BY_MATLAB "4.7")
+            elseif("${MATLAB_VERSION}" MATCHES "R2014a")
+              set(GCC_VERSION_REQUIRED_BY_MATLAB "4.7")
+            elseif("${MATLAB_VERSION}" MATCHES "R2014b")
+              set(GCC_VERSION_REQUIRED_BY_MATLAB "4.7")
+            elseif("${MATLAB_VERSION}" MATCHES "R2015a")
+              set(GCC_VERSION_REQUIRED_BY_MATLAB "4.7")
+            elseif("${MATLAB_VERSION}" MATCHES "R2015b")
+              set(GCC_VERSION_REQUIRED_BY_MATLAB "4.7")
+            else()
+              message(FATAL_ERROR 
+                "I do not know which version of gcc/g++ is needed for Matlab ${MATLAB_VERSION}.\nPlease update gerardus/CMakeLists.txt with this information.")
+            endif()
  * you also need the binary called g++, even if it won't be used (this is a bug in our build system)
  * Mac users can install [Xcode](https://developer.apple.com/xcode/) free from Apple's App Store, which includes gcc. After installing Xcode you need to install the command-line tools - to do this open the preferences window in Xcode (start Xcode, open the Xcode menu and choose Preferences). Then click the Downloads tab and click the install button next to the Command Line Tools in the Components list.
  * For windows users, [Visual C++ Express](http://www.microsoft.com/visualstudio/en-us/products/2010-editions/visual-cpp-express) is available free from Microsoft and includes C++ compilers.
