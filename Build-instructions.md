@@ -1,85 +1,66 @@
 # Quickstart
 
-If you just need pure Matlab functions, it's as easy as downloading the code with Subversion (instructions [here](https://code.google.com/p/gerardus/source/checkout)) and then running from Matlab the script `gerardus/matlab/add_gerardus_paths.m` to add the Gerardus toolboxes to your Matlab path.
+If you just need pure Matlab functions, simply:
+
+1. Run the following code replacing GITHUB_USERNAME by your github username to download the code
+
+        mkdir gerardus
+        cd gerardus
+        git init
+        git remote add origin https://GITHUB_USERNAME@github.com/rcasero/gerardus
+        git pull origin master
+
+1. run from Matlab the script `gerardus/matlab/add_gerardus_paths.m` to add the Gerardus toolboxes to your Matlab path.
 
 If you want to use also the Matlab MEX functions and C++ programs, then you need to also build and/or install some dependencies and run Gerardus' CMake build process (instructions below).
 
-# Build and/or install dependencies
+# Build dependencies
 
-## Summary
+* Git client
+ * **Linux users**: git command line client.
+ * **Windows users**: [Git for Windows](http://msysgit.github.io/) (command line and GUI) or [TortoiseGit](https://tortoisegit.org/) (GUI)
+ * **Mac OSX users**: git command line client.
+* C++ compiler
+ * Linux users, when you run cmake, it will let you know which g++ version you need for your Matlab version (if it doesn't, [check here](http://uk.mathworks.com/support/sysreq/previous_releases.html)), e.g. g++-4.4 or g++-4.7
+ * you also need the binary called g++, even if it won't be used (this is a bug in our build system)
+ * Mac users can install [Xcode](https://developer.apple.com/xcode/) free from Apple's App Store, which includes gcc. After installing Xcode you need to install the command-line tools - to do this open the preferences window in Xcode (start Xcode, open the Xcode menu and choose Preferences). Then click the Downloads tab and click the install button next to the Command Line Tools in the Components list.
+ * For windows users, [Visual C++ Express](http://www.microsoft.com/visualstudio/en-us/products/2010-editions/visual-cpp-express) is available free from Microsoft and includes C++ compilers.
+* [CMake](http://www.cmake.org/) (version >= 2.8.8)
+* [m4](http://www.gnu.org/software/m4/) (GNU M4 is an implementation of the traditional Unix macro processor)
+* [OpenGL library](https://www.opengl.org/)
+  * Gerardus has this dependency because MatlabImportFilter uses the _image type from CGAL_ImageIO, which depends on OpenGL to build.
+  * Linux users: You need the development package of the OpenGL library. E.g. in Ubuntu
 
-* Subversion client
-* g++ compiler
-* CMake (currently tested with v2.8)
-* m4
-* OpenGL library
-* Insight Toolkit v4.3.1 (Windows only)
-* Matlab (currently tested with R2012a, R2012b, R2013b, R2014a)
-* One-liner for linux that installs everything except ITK and Matlab. ITK will be downloaded and built by the Gerardus CMakeLists.txt script, and Matlab has to be installed separately
+            $ sudo apt-get install libgl1-mesa-dev
+* [Insight Toolkit](http://www.itk.org/itkindex.html) v4.3.1
+ * In linux, ITK gets installed automatically by our build system
+ * In MacOS X, it may get installed automatically, but I haven't tested it. If it doesn't, see "Notes for building ITK by hand" below
+ * Windows users need to [build the source code and install by hand](http://www.itk.org/ITK/resources/software.html) (see the [ITK Software Guide](http://www.itk.org/ItkSoftwareGuide.pdf) for details)
+* [Matlab](http://www.mathworks.com/products/matlab/) (currently tested with R2012a, R2012b, R2013b, R2014a)
+ * Matlab has its own installer for each operating system (Linux, Windows, MacOS X)
+  * Note for Linux / MacOS X users: Ensure the matlab binary is in the system path. For example, you can add a symlink from a directory already in the path. Assuming your matlab binary is in /opt/matlab/bin/, then
+
+            $ cd /usr/local/sbin
+            $ sudo link -s /opt/matlab/bin/matlab
+  * Note for Windows users: Similarly to the previous step, add to the Path environment variable the path to your Matlab LIBMEX.DLL and LIBMX.DLL libraries, e.g. `C:\Program Files\MATLAB\R2010b\bin\win32` (32 bit) or `C:\Program Files\MATLAB\R2010b\bin\win64` (64 bit)Matlab
+* One-liner for linux that installs everything except ITK and Matlab. ITK will be downloaded and built by the Gerardus CMakeLists.txt script, and Matlab has to be installed separately. Depending on your version of Matlab, you may have to chantge the version of g++, but the CMake script will let you know which.
 
         sudo apt-get install subversion cmake g++ g++-4.7 m4 libgl1-mesa-dev
 
-## In detail
+## Notes for building ITK by hand
 
-* [Subversion client](http://subversion.apache.org/)
- * Download and install the subversion package appropriate for your operating system
-   * Note for Linux users: Subversion is probably packaged for your distribution. For example, Ubuntu users can install it doing
-
-            $ sudo apt-get install subversion
- * Note for Windows users: A popular choice for Windows users is the [TortoiseSVN client](http://tortoisesvn.net/downloads.html)
- * Note for Mac users: You have a choice of installing a graphical front-end such as [Svnx](http://code.google.com/p/svnx/) or using subversion from the command-line. The command-line tools are installed with Xcode and can be found in the following directory:
-
-          /Applications/Xcode.app/Contents/Developer/usr/bin
- * Note for other users: See the [subversion package download page](http://subversion.apache.org/packages.html) for more options
-* g++ Compiler
- * Linux users must install both g++ and the version required by Matlab, e.g. g++-4.4 for Matlab2012a/Matlab2012b or g++-4.7 for Matlab2013b. E.g. Ubuntu/Debian users can install it with
-
-          $ sudo apt-get install g++ g++-4.4
-          
-          or
-          
-          $ sudo apt-get install g++ g++-4.7
- * Mac users can install [Xcode](https://developer.apple.com/xcode/) free from Apple's App Store. This includes gcc and Subversion. After installing Xcode you need to install the command-line tools - to do this open the preferences window in Xcode (start Xcode, open the Xcode menu and choose Preferences). Then click the Downloads tab and click the install button next to the Command Line Tools in the Components list.
- * For windows users, [Visual C++ Express](http://www.microsoft.com/visualstudio/en-us/products/2010-editions/visual-cpp-express) is available free from Microsoft and includes C++ compilers.
-* [CMake](http://www.cmake.org/) (Gerardus requires version >= 2.8.8)
- * Download and install CMake for your system (Linux, Windows, MacOS X, etc).
-   * Note for Linux users: CMake is probably packaged for your distribution. Ubuntu packages CMake 2.8.6 in Precise Pangolin (12.04), so it's necessary to install cmake 2.8.9 from the upcoming Quantal Quetzal (12.10). This can be done by replacing precise by quantal in `/etc/apt/sources.list`, then running
-
-            $ sudo apt-get update
-            $ sudo apt-get install cmake
-Then undo the edit and run again
-
-                $ sudo apt-get update
-     * Note for Windows users: Download and run the Win32 Installer from the [CMake downloads page](http://www.cmake.org/cmake/resources/software.html)
-     * Note for Mac users: Download and run the Mac OSX 64/32-bit Universal Installer from the [CMake downloads page](http://www.cmake.org/cmake/resources/software.html)
-     * Note for other users: See the [CMake resources page](http://www.cmake.org/cmake/resources/software.html) for more options
-* [m4](http://www.gnu.org/software/m4/) (GNU M4 is an implementation of the traditional Unix macro processor)
-  * It's a small program, simply download and install it
-    * Note for Linux users: In Ubuntu, it can be easily installed doing
-
-            $ sudo apt-get install m4
-* [OpenGL library](https://www.opengl.org/)
-  * Gerardus has this dependency because MatlabImportFilter uses the _image type from CGAL_ImageIO, which depends on OpenGL to build.
-    * Linux users: You need the development package of the OpenGL library. E.g. in Ubuntu
-
-            $ sudo apt-get install libgl1-mesa-dev
-* [Insight Toolkit](http://www.itk.org/itkindex.html) (Gerardus tested with version 4.3.1)
-  * Linux users: Starting from `gerardus/CMakeLists.txt` v0.9.0, ITK is automatically downloaded and built as part of the Gerardus building process, so it doesn't need to be installed separately. This may also work for MacOS X users, but I have not tested it.
-  * Windows users: Download the [Insight Toolkit (ITK) v4.3.1 source code](http://www.itk.org/ITK/resources/software.html). Follow the instructions to build and install ITK using CMake (see the [ITK Software Guide](http://www.itk.org/ItkSoftwareGuide.pdf) for details)
-  * MacOS X users: In case the Gerardus build system fails to automatically download and build ITK, then [this site](http://worldwidepenguin.com/2010/05/how-to-install-itk-on-a-mac-cmake-macports/) has instructions for building ITK separately (although they forget to mention that you click "Generate" on the CMake GUI at the end)
-  * If you build ITK separately, you need to set the following variables in your CMake build of ITK
+* If you build ITK separately, you need to set the following variables in your CMake build of ITK
 
           CMAKE_BUILD_TYPE   Release (this one ignored by Windows)
           BUILD_SHARED_LIBS  ON
           ITK_USE_REVIEW     ON
           ITK_LEGACY_REMOVE  ON
-    * Windows users can do this checking the "Advanced" box in the CMake interface, and then checking the ITK_USE_REVIEW and ITK_LEGACY_REMOVE. If using Visual Studio, then the CMAKE_BUILD_TYPE entry will be ignored anyway, because Visual Studio is a multi-configuration sytem
-  * Note for everyone: You can also untick the following variables to save time, as Gerardus does not need the ITK examples, documentation or tests
-
           BUILD_DOCUMENTATION   OFF
           BUILD_EXAMPLES        OFF
           BUILD_TESTING         OFF
-   * Note for Linux and MacOSX: ITK needs to be compiled with the same version of the compiler used for Matlab. This can be ensured setting the following CMake variables (e.g. Matlab2012a/Matlab2012b/Matlab2013a for Linux require gcc 4.4, and Matlab2013b/Matlab2014a require gcc 4.7)
+ * Windows users can do this checking the "Advanced" box in the CMake interface, and then checking the ITK_USE_REVIEW and ITK_LEGACY_REMOVE. If using Visual Studio, then the CMAKE_BUILD_TYPE entry will be ignored anyway, because Visual Studio is a multi-configuration sytem
+* Note for MacOS X: [this site](http://worldwidepenguin.com/2010/05/how-to-install-itk-on-a-mac-cmake-macports/) has instructions for building ITK separately (although they forget to mention that you click "Generate" on the CMake GUI at the end)
+* Note for Linux and MacOS X: ITK needs to be compiled with the same version of the compiler used for Matlab. This can be ensured setting the following CMake variables (e.g. Matlab2012a/Matlab2012b/Matlab2013a for Linux require gcc 4.4, and Matlab2013b/Matlab2014a require gcc 4.7)
 
             CMAKE_C_COMPILER gcc-4.4
             CMAKE_CXX_COMPILER g++-4.4
@@ -87,7 +68,7 @@ or
 
             CMAKE_C_COMPILER gcc-4.7
             CMAKE_CXX_COMPILER g++-4.7
-  * Linux and MacOSX users can save time running cmake like this:
+ * Linux and MacOSX users can save time running cmake like this:
 
             $ cmake -DBUILD_SHARED_LIBS=ON -DITK_USE_REVIEW=ON \
             -DCMAKE_BUILD_TYPE=Release -DITK_LEGACY_REMOVE=ON \
@@ -99,27 +80,11 @@ or
             -DCMAKE_BUILD_TYPE=Release -DITK_LEGACY_REMOVE=ON \
             -DCMAKE_C_COMPILER=/usr/bin/gcc-4.7 \
             -DCMAKE_CXX_COMPILER=/usr/bin/g++-4.7  ..
-  * Notes for Windows users:
-    * Start Visual Studio as Administrator. This is required to install ITK
-    * The ITK folder must be close to the root directory C:/>, because sometimes ITK gives compilation problems in Windows if the paths to files are very long strings
-    * It's important to select "Release" instead of "Debug" from the pull-down configuration menu above the Solution Explorer. This will enable to build and install the Release version of ITK, which will then be needed by the Release build of Gerardus
-    * Click on "Start" -> "My computer" -> "View system information", and in the "Advanced" tab click on "Environment Variables". Select the System variable Path, and click "Edit". Add the path to the `ITKCOMMON.DLL` library, e.g. `C:\Program Files\ITK\bin`.
-* [Matlab](http://www.mathworks.com/products/matlab/)
-  * Matlab has its own installer for each operating system (Linux, Windows, MacOS X, etc)
-    * Note for Linux / MacOS X users: Ensure the matlab binary is in the system path. For example, you can add a symlink from a directory already in the path. Assuming your matlab binary is in /opt/matlab/bin/, then
-
-            $ cd /usr/local/sbin
-            $ sudo link -s /opt/matlab/bin/matlab
-    * Note for Windows users: Similarly to the previous step, add to the Path environment variable the path to your Matlab LIBMEX.DLL and LIBMX.DLL libraries, e.g. `C:\Program Files\MATLAB\R2010b\bin\win32` (32 bit) or `C:\Program Files\MATLAB\R2010b\bin\win64` (64 bit)Matlab
-* [Gerardus](http://code.google.com/p/gerardus/)
-  * Check out the Gerardus project code
-    * Note for Linux and Mac users: If you are not going to commit any code back, you can check out the latest version of the code from the command line doing
-
-            $ svn co http://gerardus.googlecode.com/svn/trunk/ gerardus
-If you are going to commit code, then you will need to use https instead of http
-
-                $ svn co https://gerardus.googlecode.com/svn/trunk/ gerardus
-     * Note for Windows and Mac users: If you are using a graphic interface like TortoiseSVN, choose "Checkout" from the menu options, and enter https://gerardus.googlecode.com/svn/trunk/ (commiters) or http://gerardus.googlecode.com/svn/trunk/ (read only) as the repository's URL. Name the destination folder gerardus
+* Notes for Windows users:
+ * Start Visual Studio as Administrator. This is required to install ITK
+ * The ITK folder must be close to the root directory C:/>, because sometimes ITK gives compilation problems in Windows if the paths to files are very long strings
+ * It's important to select "Release" instead of "Debug" from the pull-down configuration menu above the Solution Explorer. This will enable to build and install the Release version of ITK, which will then be needed by the Release build of Gerardus
+ * Click on "Start" -> "My computer" -> "View system information", and in the "Advanced" tab click on "Environment Variables". Select the System variable Path, and click "Edit". Add the path to the `ITKCOMMON.DLL` library, e.g. `C:\Program Files\ITK\bin`.
 
 # Build and install Gerardus
 
