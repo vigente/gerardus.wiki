@@ -66,7 +66,7 @@ If you want to use also the Matlab MEX functions and C++ programs, then you need
   * Note for Windows users: Similarly to the previous step, add to the Path environment variable the path to your Matlab LIBMEX.DLL and LIBMX.DLL libraries, e.g. `C:\Program Files\MATLAB\R2010b\bin\win32` (32 bit) or `C:\Program Files\MATLAB\R2010b\bin\win64` (64 bit)Matlab
 * One-liner for linux that installs everything except ITK and Matlab. ITK will be downloaded and built by the Gerardus CMakeLists.txt script, and Matlab has to be installed separately. Depending on your version of Matlab, you may have to chantge the version of g++, but the CMake script will let you know which.
 
-        sudo apt-get install subversion cmake g++ g++-4.7 m4 libgl1-mesa-dev
+        sudo apt-get install git cmake g++ g++-4.7 m4 libgl1-mesa-dev
 
 ## Notes for building ITK by hand
 
