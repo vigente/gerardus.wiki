@@ -118,6 +118,7 @@ or
         $ mkdir bin
         $ cd bin
         # First configuration run (this will download and build ITK)
+        $ cmake ..
 
 1. If everything went well, you'll see a message like the one below. Do as the message says to install ITK
 
@@ -132,7 +133,6 @@ or
 
 1. Continue building and installing Gerardus:
 
-        $ cmake ..
         # Second configuration run (this will configure all Gerardus)
         $ cmake ..
         # Build and install Gerardus code (add e.g. flag -j6 to use 6 processors)
