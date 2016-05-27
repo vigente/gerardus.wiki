@@ -118,6 +118,20 @@ or
         $ mkdir bin
         $ cd bin
         # First configuration run (this will download and build ITK)
+
+1. If everything went well, you'll see a message like the one below. Do as the message says to install ITK
+
+        -- ******************************************************************************
+        -- ITK built successfully. Now you need to install it manually. For that, run
+        --    pushd "/home/myname/Software/gerardus/cpp/src/third-party/InsightToolkit-4.3.1/bin"
+        --    sudo make install; popd
+        -- If ITK installed successfully, you can then run
+        --    cmake ..
+        -- again to finish configuring Gerardus.
+        -- ******************************************************************************
+
+1. Continue building and installing Gerardus:
+
         $ cmake ..
         # Second configuration run (this will configure all Gerardus)
         $ cmake ..
