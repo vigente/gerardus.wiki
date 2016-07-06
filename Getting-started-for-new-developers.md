@@ -15,16 +15,7 @@ You need to do this once per computer.
     git config --global user.name "Your Name"
     git config --global user.email "your_email@whatever.com"
 
-# Options for line endings in different operating system
-
-From http://githowto.com/setup.
-
-For Linux/Mac:
-
-    git config --global core.autocrlf input
-    git config --global core.safecrlf true
-
-For Windows:
+# To automatically deal with different line endings in different operating systems
 
     git config --global core.autocrlf true
     git config --global core.safecrlf true
