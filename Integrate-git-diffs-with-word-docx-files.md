@@ -44,8 +44,8 @@ This is only going to work from linux/Mac or Windows running git from a bash she
 
     Copy these hook files to your git project's `.git/hooks` directory and rename them, or soft-link to them with `ln -s`, and make them executable (`chmod u+x *.sh`):
 
-    * [pre-commit-git-diff-docx.sh](https://github.com/rcasero/gerardus/blob/master/shell-script/pre-commit-git-diff-docx.sh) -> .git/hooks/pre-commit
-    * [post-commit-git-diff-docx.sh](https://github.com/rcasero/gerardus/blob/master/shell-script/post-commit-git-diff-docx.sh) -> .git/hooks/post-commit
+    * [pre-commit-git-diff-docx.sh](https://github.com/vigente/gerardus/blob/master/shell-script/pre-commit-git-diff-docx.sh) -> .git/hooks/pre-commit
+    * [post-commit-git-diff-docx.sh](https://github.com/vigente/gerardus/blob/master/shell-script/post-commit-git-diff-docx.sh) -> .git/hooks/post-commit
 
     Now every time you run `git commit`, the pre-commit hook will automatically run before you see the window to enter the log message. The hook is a script that makes a copy in Markdown format (.md) of every .docx file you are committing. The post-commit hook then amends the commit adding the .md files.
 
