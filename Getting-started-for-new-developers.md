@@ -27,7 +27,7 @@ Run the following code replacing GITHUB_USERNAME by your github username
     mkdir gerardus
     cd gerardus
     git init
-    git remote add origin https://GITHUB_USERNAME@github.com/rcasero/gerardus
+    git remote add origin https://GITHUB_USERNAME@github.com/vigente/gerardus
     git pull origin master
 
 # Getting updates from the repository
@@ -39,7 +39,7 @@ Run the following code replacing GITHUB_USERNAME by your github username
 With git, first you **commit** your changes locally, and then you **push** the commit to the repository. You can **commit** multiple times before a **push**. 
 
 1. Do some work. Add new files, or edit existing ones.
-1. Add an entry to the [ChangeLog](https://github.com/rcasero/gerardus/blob/master/ChangeLog) file explaining the commit that you are about to make. For example:
+1. Add an entry to the [ChangeLog](https://github.com/vigente/gerardus/blob/master/ChangeLog) file explaining the commit that you are about to make. For example:
 
          2015-04-27  Ramon Casero  <rcasero@gmail.com>
                 * matlab/ItkToolbox/elastix_bspline_grid.m: (0.1.3)
@@ -109,7 +109,7 @@ To clone it,
         mkdir papers-public
         cd papers-public
         git init
-        git remote add origin https://github.com/rcasero/gerardus
+        git remote add origin https://github.com/vigente/gerardus
         git pull origin papers
 * Remember that when you commit and push in this directory, you use "papers" instead of "master" as the target branch.
 
