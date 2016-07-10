@@ -7,7 +7,7 @@ If you just need pure Matlab functions, simply:
         mkdir gerardus
         cd gerardus
         git init
-        git remote add origin https://GITHUB_USERNAME@github.com/rcasero/gerardus
+        git remote add origin https://GITHUB_USERNAME@github.com/vigente/gerardus
         git pull origin master
 
 1. run from Matlab the script `gerardus/matlab/add_gerardus_paths.m` to add the Gerardus toolboxes to your Matlab path.
@@ -206,7 +206,7 @@ Matlab MEX functions (file names given following the linux 64 bit convention. In
 
 # Elastix
 
-Our Matlab function [elastix.m](https://github.com/rcasero/gerardus/blob/master/matlab/ItkToolbox/elastix.m) makes use of the binary [elastix](http://elastix.isi.uu.nl/) developed by Stefan Klein and Marius Staring. This binary needs to have been installed in the system so that it's visible to Matlab.
+Our Matlab function [elastix.m](https://github.com/vigente/gerardus/blob/master/matlab/ItkToolbox/elastix.m) makes use of the binary [elastix](http://elastix.isi.uu.nl/) developed by Stefan Klein and Marius Staring. This binary needs to have been installed in the system so that it's visible to Matlab.
 
 ## Linux
 
