@@ -15,10 +15,17 @@ You need to do this once per computer.
     git config --global user.name "Your Name"
     git config --global user.email "your_email@whatever.com"
 
-# To automatically deal with different line endings in different operating systems
+# Dealing with end-of-line characters automatically
 
-    git config --global core.autocrlf true
-    git config --global core.safecrlf true
+Different operating systems (Linux, Windows) deal with end-of-line differently. To make your system work correctly:
+* For Linux
+
+        git config --global core.autocrlf input
+        git config --global core.safecrlf warn
+* For Windows
+
+        git config --global core.autocrlf true
+        git config --global core.safecrlf warn
 
 # Get the whole source code to your computer
 
