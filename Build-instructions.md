@@ -1,3 +1,16 @@
+Table of Contents
+=================
+
+  * [Quickstart](#quickstart)
+  * [List of dependencies for building Gerardus](#list-of-dependencies-for-building-gerardus)
+    * [Notes for building ITK by hand (only needed by Windows users)](#notes-for-building-itk-by-hand-only-needed-by-windows-users)
+  * [Build and install Gerardus](#build-and-install-gerardus)
+    * [Instructions for Linux and Mac users](#instructions-for-linux-and-mac-users)
+    * [Instructions for Windows users](#instructions-for-windows-users)
+  * [Notes on MEX functions provided by Gerardus](#notes-on-mex-functions-provided-by-gerardus)
+  * [Elastix](#elastix)
+    * [Linux](#linux)
+
 # Quickstart
 
 If you just need pure Matlab functions, simply:
@@ -12,7 +25,9 @@ If you just need pure Matlab functions, simply:
 
 1. run from Matlab the script `gerardus/matlab/add_gerardus_paths.m` to add the Gerardus toolboxes to your Matlab path.
 
-If you want to use also the Matlab MEX functions and C++ programs, then you need to also build and/or install some dependencies and run Gerardus' CMake build process (instructions below).
+If you want to use also the Matlab MEX functions and C++ programs, then you need to:
+ 1. Check that you have the [necessary dependencies](#build-and-install-gerardus)
+ 1. Use CMake + make (Linux) or CMake + VisualStudio (Windows) to [build and install Gerardus](#build-and-install-gerardus)
 
 # List of dependencies for building Gerardus
 
