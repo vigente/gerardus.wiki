@@ -14,7 +14,7 @@ If you just need pure Matlab functions, simply:
 
 If you want to use also the Matlab MEX functions and C++ programs, then you need to also build and/or install some dependencies and run Gerardus' CMake build process (instructions below).
 
-# Build dependencies
+# List of dependencies for building Gerardus
 
 * Git client
  * **Linux users**: git command line client.
@@ -68,7 +68,7 @@ If you want to use also the Matlab MEX functions and C++ programs, then you need
 
         sudo apt-get install git cmake g++ g++-4.7 m4 libgl1-mesa-dev
 
-## Notes for building ITK by hand
+## Notes for building ITK by hand (only needed by Windows users)
 
 * If you build ITK separately, you need to set the following variables in your CMake build of ITK
 
