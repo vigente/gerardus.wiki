@@ -15,13 +15,9 @@ Table of Contents
 
 If you just need pure Matlab functions, simply:
 
-1. Run the following code replacing GITHUB_USERNAME by your github username to download the code
+1. Clone the repository, replacing GITHUB_USERNAME by your github username
 
-        mkdir gerardus
-        cd gerardus
-        git init
-        git remote add origin https://GITHUB_USERNAME@github.com/vigente/gerardus
-        git pull origin master
+        git clone https://GITHUB_USERNAME@github.com/vigente/gerardus
 
 1. run from Matlab the script `gerardus/matlab/add_gerardus_paths.m` to add the Gerardus toolboxes to your Matlab path.
 
