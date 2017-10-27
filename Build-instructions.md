@@ -103,10 +103,9 @@ One-liner for linux that installs everything except ITK and Matlab. ITK will be 
    * Windows users need to [build the source code and install by hand](http://www.itk.org/ITK/resources/software.html) (see the [ITK Software Guide](http://www.itk.org/ItkSoftwareGuide.pdf) for details)
 * [Matlab](http://www.mathworks.com/products/matlab/) (currently tested with R2012a, R2012b, R2013b, R2014a)
    * Matlab has its own installer for each operating system (Linux, Windows, MacOS X)
-   * Note for Linux / MacOS X users: Ensure the matlab binary is in the system path. For example, you can add a symlink from a directory already in the path. Assuming your matlab binary is in /opt/matlab/bin/, then
+   * Note for Linux / MacOS X users: Add the matlab bin directory to the path. For example, add to your file `~/.bashrc` (don't use symlinks or the build will fail because CMake won't find the correct Matlab root path)
 
-            $ cd /usr/local/sbin
-            $ sudo link -s /opt/matlab/bin/matlab
+            export PATH="/opt/MATLAB/R2016b/bin:$PATH"
    * Note for Windows users: Similarly to the previous step, add to the Path environment variable the path to your Matlab LIBMEX.DLL and LIBMX.DLL libraries, e.g. `C:\Program Files\MATLAB\R2010b\bin\win32` (32 bit) or `C:\Program Files\MATLAB\R2010b\bin\win64` (64 bit)Matlab
 ## Notes for building ITK by hand (only needed by Windows users)
 
