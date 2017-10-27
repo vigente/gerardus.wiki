@@ -101,7 +101,7 @@ One-liner for linux that installs everything except ITK and Matlab. ITK will be 
    * In linux, ITK gets installed automatically by our build system
    * In MacOS X, it may get installed automatically, but I haven't tested it. If it doesn't, see "Notes for building ITK by hand" below
    * Windows users need to [build the source code and install by hand](http://www.itk.org/ITK/resources/software.html) (see the [ITK Software Guide](http://www.itk.org/ItkSoftwareGuide.pdf) for details)
-* [Matlab](http://www.mathworks.com/products/matlab/) (currently tested with R2012a, R2012b, R2013b, R2014a)
+* [Matlab](http://www.mathworks.com/products/matlab/) (currently tested with R2012a, R2012b, R2013b, R2014a, R2016b)
    * Matlab has its own installer for each operating system (Linux, Windows, MacOS X)
    * Note for Linux / MacOS X users: Add the matlab bin directory to the path. For example, add to your file `~/.bashrc` (don't use symlinks or the build will fail because CMake won't find the correct Matlab root path)
 
