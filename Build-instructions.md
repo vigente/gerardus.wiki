@@ -83,7 +83,7 @@ One-liner for linux that installs everything except ITK and Matlab. ITK will be 
             endif()
    * you also need the binary called g++, even if it won't be used (this is a bug in our build system)
    * Mac users can install [Xcode](https://developer.apple.com/xcode/) free from Apple's App Store, which includes gcc. After installing Xcode you need to install the command-line tools - to do this open the preferences window in Xcode (start Xcode, open the Xcode menu and choose Preferences). Then click the Downloads tab and click the install button next to the Command Line Tools in the Components list.
- * For windows users, [Visual C++ Express](http://www.microsoft.com/visualstudio/en-us/products/2010-editions/visual-cpp-express) is available free from Microsoft and includes C++ compilers.
+   * For windows users, [Visual C++ Express](http://www.microsoft.com/visualstudio/en-us/products/2010-editions/visual-cpp-express) is available free from Microsoft and includes C++ compilers. You also need to add your Matlab version to gerardus file [`FindMatlab.cmake`](https://github.com/vigente/gerardus/blob/38deb9f55c118784c7fe723144192c0ce8ecca3a/matlab/FindMatlab.cmake#L46), if it's not already there    
 * [CMake](http://www.cmake.org/) (version >= 2.8.8)
    * **Linux users**: 
 
