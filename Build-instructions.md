@@ -155,8 +155,8 @@ or
 
         # Create a build directory for Gerardus
         $ cd gerardus
-        $ mkdir bin
-        $ cd bin
+        $ mkdir build
+        $ cd build
         # First configuration run (this will download and build ITK)
         $ cmake ..
 
@@ -203,7 +203,7 @@ the problem is that your system `libstdc++.so` (linked to by the ITK libraries) 
 1. Open file gerardus\CMakeLists.txt with your CMake program
 1. Click on the "Configure" button. Specify the generator for this project (the one we have tested is "Visual Studio 10" with "Use default native compilers").
 1. Click on the "Generate" button
-1. Open file gerardus\bin\GERARDUS.sln with your development environment (e.g. Visual Studio 10)
+1. Open file gerardus\build\GERARDUS.sln with your development environment (e.g. Visual Studio 10)
 1. Select "Release" from the configuration pull-down menu above the Solution Explorer, instead of "Debug"
 1. Select "Build -> Build Solution" from the menu. This will build the libraries and MEX files
 1. In the "Solution Explorer", right click on "INSTALL" and select "Build". This will install the libraries and MEX files
