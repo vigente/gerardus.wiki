@@ -1,15 +1,18 @@
-Table of Contents
-=================
+# Table of Contents
 
-  * [Quickstart](#quickstart)
-  * [List of dependencies for building Gerardus](#list-of-dependencies-for-building-gerardus)
-    * [Notes for building ITK by hand (only needed by Windows users)](#notes-for-building-itk-by-hand-only-needed-by-windows-users)
-  * [Build and install Gerardus](#build-and-install-gerardus)
-    * [Instructions for Linux and Mac users](#instructions-for-linux-and-mac-users)
-    * [Instructions for Windows users](#instructions-for-windows-users)
-  * [Notes on MEX functions provided by Gerardus](#notes-on-mex-functions-provided-by-gerardus)
-  * [Elastix](#elastix)
-    * [Linux](#linux)
+   * [Quickstart](#quickstart)
+   * [List of dependencies for building Gerardus](#list-of-dependencies-for-building-gerardus)
+      * [To save some time in Linux](#to-save-some-time-in-linux)
+      * [Detailed for Linux, Windows and MacOS X](#detailed-for-linux-windows-and-macos-x)
+      * [Notes for building ITK by hand (only needed by Windows users)](#notes-for-building-itk-by-hand-only-needed-by-windows-users)
+   * [Build and install Gerardus](#build-and-install-gerardus)
+      * [Instructions for Linux and Mac users](#instructions-for-linux-and-mac-users)
+      * [Instructions for Windows users](#instructions-for-windows-users)
+   * [Notes on MEX functions provided by Gerardus](#notes-on-mex-functions-provided-by-gerardus)
+   * [Elastix](#elastix)
+      * [Linux](#linux)
+
+Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 
 # Quickstart
 
